@@ -1,0 +1,10 @@
+/* 화면 글꼴 - Pretendard GOV 하나만 쓴다 (폐쇄망이라 로컬 파일)
+   파일이 없으면 PC 기본 글꼴(윈도우는 맑은 고딕)로 보인다. */
+@font-face{font-family:"Pretendard GOV Variable";font-weight:45 920;font-style:normal;font-display:swap;
+  src:url("PretendardGOVVariable.woff2") format("woff2-variations"),url("PretendardGOVVariable.woff2") format("woff2")}
+
+/* 디자인의 'JetBrains Mono'(숫자 칸)도 같은 파일로 연결 - index.html을 다시 내보내도 그대로 적용됨 */
+@font-face{font-family:"JetBrains Mono";font-weight:45 920;font-style:normal;font-display:swap;
+  src:url("PretendardGOVVariable.woff2") format("woff2-variations"),url("PretendardGOVVariable.woff2") format("woff2")}
+/* 숫자 폭을 같게 해 표의 숫자 줄을 맞춤 */
+[style*="JetBrains Mono"]{font-variant-numeric:tabular-nums}
