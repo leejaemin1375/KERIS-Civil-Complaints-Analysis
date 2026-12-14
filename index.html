@@ -123,7 +123,7 @@
       recs.push({ id, y, m, day: 1 + Math.floor(rnd() * dim), sub: `${h} › ${s}`, dept: rnd() < 0.03 ? null : info[1],
         ch: ch[1], chG: ch[0], sido, dong, area, odong, done, days, sat, re: rnd() < 0.1 ? 1 + Math.floor(rnd() * 2) : 0,
         title: t, summary: `${s} 관련 ${kws[1] || ''} 사항에 대한 확인 및 개선을 요청하는 민원 (시연용 가짜 요약)`, kw: kws });
-      bodies[id] = '[시연용 가짜 데이터]\n제목: ' + t + '\n\n' + pick(BODYT).replace('{s}', s).replace('{k1}', kws[1] || s).replace('{k2}', kws[2] || kws[0]);
+      bodies[id] = '[시연용 샘플 데이터]\n제목: ' + t + '\n\n' + pick(BODYT).replace('{s}', s).replace('{k1}', kws[1] || s).replace('{k2}', kws[2] || kws[0]);
     }
   }
 
@@ -1589,7 +1589,7 @@ class Component extends DCLogic {
       ...(() => {
         const hi = covIdx.length ? covIdx[covIdx.length - 1] : D.start - 1;
         return {
-          userLabel: `${office} · 민원 담당자`,
+          userLabel: `OOO교육청 · 민원 담당자`,
           showMissing: false, missingNote: hi < L ? `${rangeLabel(hi + 1, L)} 데이터가 아직 없습니다.` : ''
         };
       })(),
@@ -1601,7 +1601,7 @@ class Component extends DCLogic {
       isRegion: st.view === 'region' && loaded,
       isDept: st.view === 'dept' && loaded,
       ...this.deptVals(oi, cv, from, to),
-      officeName: office, officeIdx: oi, 
+      officeName: 'OOO교육청', officeIdx: oi,
       isDash: st.view === 'dash' && loaded,
       isAnalysis: (st.view === 'dash' || st.view === 'dept' || st.view === 'region') && loaded, 
       subTabs: [['dash', '전체 민원 현황'], ['dept', '부서별 현황'], ['region', '지역별 현황']].map(([k, l]) => { const on = st.view === k; return { label: l, go: setView(k), bg: on ? NAVY : '#fff', color: on ? '#fff' : NAVY, hover: on ? NAVY : '#eef2f7' }; }),
